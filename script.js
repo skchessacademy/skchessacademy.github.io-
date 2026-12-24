@@ -1,9 +1,10 @@
-/* =====================================
-   SK CHESS ACADEMY - ROYAL EDITION
-===================================== */
 
-/* GOLD PARTICLES */
+/* ==========================================
+   SK CHESS ACADEMY - PLAYABLE CHESS
+   Chess.js 0.10.3 Compatible
+========================================== */
 
+/* PARTICLES */
 const particleArea = document.getElementById("particles");
 
 if (particleArea) {
@@ -11,17 +12,18 @@ if (particleArea) {
         const particle = document.createElement("span");
         particle.className = "particle";
         particle.style.left = Math.random() * 100 + "%";
+
+        const size = 2 + Math.random() * 3;
+        particle.style.width = size + "px";
+        particle.style.height = size + "px";
         particle.style.animationDuration = (5 + Math.random() * 9) + "s";
         particle.style.animationDelay = (Math.random() * 8) + "s";
-        particle.style.width = (2 + Math.random() * 3) + "px";
-        particle.style.height = particle.style.width;
+
         particleArea.appendChild(particle);
     }
 }
 
-
-/* STUDENT REGISTRATION */
-
+/* REGISTRATION */
 const studentForm = document.getElementById("studentForm");
 
 if (studentForm) {
@@ -29,46 +31,46 @@ if (studentForm) {
         event.preventDefault();
 
         const name = document.getElementById("studentName").value.trim();
-        const age = document.getElementById("studentAge").value;
+        const age = document.getElementById("studentAge").value.trim();
         const parent = document.getElementById("parentName").value.trim();
         const phone = document.getElementById("contactNumber").value.trim();
         const level = document.getElementById("chessLevel").value;
 
+        if (!name || !age || !phone || !level) {
+            alert("Please fill all required details.");
+            return;
+        }
+
+        if (!/^[0-9+\s()-]{7,15}$/.test(phone)) {
+            alert("Please enter a valid contact number.");
+            return;
+        }
+
         const message =
-`SK CHESS ACADEMY
-NEW STUDENT REGISTRATION
+            "SK CHESS ACADEMY\n" +
+            "NEW STUDENT REGISTRATION\n\n" +
+            "Student Name: " + name + "\n" +
+            "Age: " + age + "\n" +
+            "Parent / Guardian: " + (parent || "Not provided") + "\n" +
+            "Contact Number: " + phone + "\n" +
+            "Chess Level: " + level;
 
-Student Name: ${name}
-Age: ${age}
-Parent / Guardian: ${parent}
-Contact Number: ${phone}
-Chess Level: ${level}`;
-
-        const whatsappURL =
+        window.open(
             "https://wa.me/919344198655?text=" +
-            encodeURIComponent(message);
-
-        window.open(whatsappURL, "_blank");
+            encodeURIComponent(message),
+            "_blank"
+        );
     });
 }
 
-
 /* CHESS GAME */
-
-document.addEventListener("DOMContentLoaded", function() {
+(function() {
 
     const board = document.getElementById("chessboard");
     const status = document.getElementById("game-status");
     const restart = document.getElementById("restart-game");
 
     if (!board || !status || !restart) return;
-
-    if (typeof Chess === "undefined") {
-        status.textContent = "Chess library not loaded. Check internet.";
-        return;
-    }
-
-    const game = new Chess();
 
     const symbols = {
         wK: "♔", wQ: "♕", wR: "♖",
@@ -77,23 +79,24 @@ document.addEventListener("DOMContentLoaded", function() {
         bB: "♝", bN: "♞", bP: "♟"
     };
 
-    let selectedSquare = null;
-    let possibleMoves = [];
+    let game = null;
+    let selected = null;
+    let legalMoves = [];
     let thinking = false;
+    let computerTimer = null;
     let audioContext = null;
-    let gameResultPlayed = false;
+    let gameVersion = 0;
+    let resultPlayed = false;
 
-
-    /* SOUND EFFECTS */
-
+    /* SOUND */
     function playSound(type) {
         try {
-            if (!audioContext) {
-                audioContext = new (
-                    window.AudioContext ||
-                    window.webkitAudioContext
-                )();
-            }
+            const AudioClass =
+                window.AudioContext || window.webkitAudioContext;
+
+            if (!AudioClass) return;
+
+            if (!audioContext) audioContext = new AudioClass();
 
             if (audioContext.state === "suspended") {
                 audioContext.resume();
@@ -102,10 +105,9 @@ document.addEventListener("DOMContentLoaded", function() {
             const sounds = {
                 move: [500, 0.09],
                 capture: [230, 0.18],
-                check: [780, 0.25],
-                win: [950, 0.45],
+                win: [950, 0.40],
                 restart: [400, 0.12],
-                gameover: [300, 0.35]
+                gameover: [300, 0.30]
             };
 
             const sound = sounds[type] || sounds.move;
@@ -116,68 +118,78 @@ document.addEventListener("DOMContentLoaded", function() {
             gain.connect(audioContext.destination);
 
             oscillator.type = "sine";
-            oscillator.frequency.setValueAtTime(
-                sound[0],
-                audioContext.currentTime
-            );
+            oscillator.frequency.value = sound[0];
 
-            gain.gain.setValueAtTime(
-                0.22,
-                audioContext.currentTime
-            );
-
+            gain.gain.setValueAtTime(0.18, audioContext.currentTime);
             gain.gain.exponentialRampToValueAtTime(
                 0.001,
                 audioContext.currentTime + sound[1]
             );
 
             oscillator.start();
-            oscillator.stop(
-                audioContext.currentTime + sound[1]
-            );
+            oscillator.stop(audioContext.currentTime + sound[1]);
 
         } catch (error) {
-            console.log("Audio unavailable", error);
+            console.log("Sound unavailable:", error);
         }
     }
 
+    /* BOARD RENDER */
+    function renderBoard() {
 
-    /* BOARD DISPLAY */
-
-    function drawBoard() {
         board.innerHTML = "";
 
         const position = game.board();
 
         for (let row = 0; row < 8; row++) {
+
             for (let col = 0; col < 8; col++) {
 
-                const square = document.createElement("div");
                 const squareName = "abcdefgh"[col] + (8 - row);
                 const piece = position[row][col];
 
-                square.classList.add("chess-square");
-                square.classList.add(
-                    (row + col) % 2 === 0 ? "light" : "dark"
+                const square = document.createElement("button");
+
+                square.type = "button";
+                square.className =
+                    "chess-square " +
+                    ((row + col) % 2 === 0 ? "light" : "dark");
+
+                square.setAttribute(
+                    "aria-label",
+                    squareName + (piece
+                        ? " " + piece.color + " " + piece.type
+                        : "")
                 );
+
+                square.dataset.square = squareName;
 
                 if (piece) {
                     const key = piece.color + piece.type.toUpperCase();
+
                     square.textContent = symbols[key];
 
                     square.classList.add(
                         piece.color === "w"
-                        ? "white-piece"
-                        : "black-piece"
+                            ? "white-piece"
+                            : "black-piece"
                     );
                 }
 
-                if (selectedSquare === squareName) {
+                if (selected === squareName) {
                     square.classList.add("selected");
                 }
 
-                if (possibleMoves.some(move => move.to === squareName)) {
-                    square.classList.add("possible-move");
+                const possible = legalMoves.find(
+                    move => move.to === squareName
+                );
+
+                if (possible) {
+                    square.classList.add(
+                        possible.captured
+                            ? "possible-capture"
+                            : "possible-move"
+                    );
                 }
 
                 square.addEventListener("click", function() {
@@ -189,123 +201,150 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     }
 
-
-    /* GAME STATUS */
-
+    /* STATUS */
     function updateStatus() {
 
         if (game.in_checkmate()) {
+
             status.textContent =
                 game.turn() === "w"
-                ? "Checkmate! Computer Wins 🤖"
-                : "Checkmate! You Win 🏆";
+                    ? "Checkmate! Computer Wins 🤖"
+                    : "Checkmate! You Win 🏆";
 
-            if (!gameResultPlayed) {
-                playSound("win");
-                gameResultPlayed = true;
+            if (!resultPlayed) {
+                playSound(
+                    game.turn() === "w" ? "gameover" : "win"
+                );
+                resultPlayed = true;
             }
+
             return;
         }
 
         if (game.in_draw()) {
             status.textContent = "Game Draw 🤝";
 
-            if (!gameResultPlayed) {
+            if (!resultPlayed) {
                 playSound("gameover");
-                gameResultPlayed = true;
+                resultPlayed = true;
             }
+
             return;
         }
 
         if (game.in_check()) {
             status.textContent =
                 game.turn() === "w"
-                ? "Your King is in Check! ⚠️"
-                : "Computer King is in Check! 👑";
+                    ? "Your King is in Check! ⚠️"
+                    : "Computer King is in Check! 👑";
 
-            playSound("check");
             return;
         }
 
         status.textContent =
             game.turn() === "w"
-            ? "Your Turn – White ♙"
-            : "Computer Thinking... 🤖";
+                ? "Your Turn – White ♙"
+                : "Computer Thinking... 🤖";
     }
 
+    /* PLAYER CLICK */
+    function handleSquareClick(squareName) {
 
-    /* PLAYER MOVE */
+        if (
+            thinking ||
+            game.game_over() ||
+            game.turn() !== "w"
+        ) return;
 
-    function handleSquareClick(square) {
+        const piece = game.get(squareName);
 
-        if (thinking || game.game_over()) return;
-        if (game.turn() !== "w") return;
+        /* SELECT WHITE PIECE */
+        if (selected === null) {
 
-        const piece = game.get(square);
-
-        if (!selectedSquare) {
             if (piece && piece.color === "w") {
-                selectedSquare = square;
-                possibleMoves = game.moves({
-                    square: square,
+                selected = squareName;
+
+                legalMoves = game.moves({
+                    square: squareName,
                     verbose: true
                 });
-                drawBoard();
+
+                renderBoard();
             }
+
             return;
         }
 
+        /* SELECT ANOTHER WHITE PIECE */
         if (piece && piece.color === "w") {
-            selectedSquare = square;
-            possibleMoves = game.moves({
-                square: square,
+
+            selected = squareName;
+
+            legalMoves = game.moves({
+                square: squareName,
                 verbose: true
             });
-            drawBoard();
+
+            renderBoard();
             return;
         }
 
-        const validMove = possibleMoves.find(
-            move => move.to === square
+        /* CHECK LEGAL DESTINATION */
+        const validMove = legalMoves.find(
+            move => move.to === squareName
         );
 
-        if (validMove) {
+        if (!validMove) {
+            selected = null;
+            legalMoves = [];
+            renderBoard();
+            return;
+        }
 
-            const move = game.move({
-                from: selectedSquare,
-                to: square,
-                promotion: "q"
-            });
+        /* MAKE PLAYER MOVE */
+        const result = game.move({
+            from: selected,
+            to: squareName,
+            promotion: "q"
+        });
 
-            selectedSquare = null;
-            possibleMoves = [];
+        selected = null;
+        legalMoves = [];
 
-            if (move) {
-                playSound(move.captured ? "capture" : "move");
-            }
+        if (!result) {
+            renderBoard();
+            return;
+        }
 
-            drawBoard();
-            updateStatus();
+        playSound(result.captured ? "capture" : "move");
 
-            if (!game.game_over()) {
-                thinking = true;
-                setTimeout(computerMove, 650);
-            }
+        renderBoard();
+        updateStatus();
 
-        } else {
-            selectedSquare = null;
-            possibleMoves = [];
-            drawBoard();
+        /* COMPUTER TURN */
+        if (!game.game_over()) {
+
+            thinking = true;
+            const currentVersion = gameVersion;
+
+            computerTimer = setTimeout(function() {
+
+                if (currentVersion !== gameVersion) return;
+
+                makeComputerMove();
+
+            }, 700);
         }
     }
 
+    /* COMPUTER AI */
+    function makeComputerMove() {
 
-    /* COMPUTER MOVE */
-
-    function computerMove() {
+        computerTimer = null;
 
         if (game.game_over()) {
             thinking = false;
+            updateStatus();
             return;
         }
 
@@ -318,23 +357,25 @@ document.addEventListener("DOMContentLoaded", function() {
         }
 
         const captures = moves.filter(move => move.captured);
+        const checks = moves.filter(move => move.san.includes("+"));
         const promotions = moves.filter(move => move.promotion);
 
         let choices = moves;
 
         if (promotions.length > 0) {
             choices = promotions;
-        } else if (captures.length > 0) {
+        } else if (captures.length > 0 && Math.random() > 0.25) {
             choices = captures;
+        } else if (checks.length > 0 && Math.random() > 0.4) {
+            choices = checks;
         }
 
-        const chosenMove = choices[
-            Math.floor(Math.random() * choices.length)
-        ];
+        const chosen =
+            choices[Math.floor(Math.random() * choices.length)];
 
         const result = game.move({
-            from: chosenMove.from,
-            to: chosenMove.to,
+            from: chosen.from,
+            to: chosen.to,
             promotion: "q"
         });
 
@@ -343,32 +384,63 @@ document.addEventListener("DOMContentLoaded", function() {
         }
 
         thinking = false;
-        drawBoard();
+
+        renderBoard();
         updateStatus();
     }
 
-
     /* RESTART */
+    function restartGame() {
 
-    restart.addEventListener("click", function() {
+        gameVersion++;
+
+        if (computerTimer !== null) {
+            clearTimeout(computerTimer);
+            computerTimer = null;
+        }
 
         game.reset();
 
-        selectedSquare = null;
-        possibleMoves = [];
+        selected = null;
+        legalMoves = [];
         thinking = false;
-        gameResultPlayed = false;
+        resultPlayed = false;
 
         playSound("restart");
 
-        drawBoard();
-        status.textContent = "Your Turn – White ♙";
-    });
+        renderBoard();
+        updateStatus();
+    }
 
+    /* INITIALIZE */
+    function initializeGame() {
 
-    /* START */
+        if (typeof window.Chess !== "function") {
+            board.innerHTML = "";
+            status.textContent =
+                "Chess library not loaded. Check internet.";
+            return;
+        }
 
-    drawBoard();
-    updateStatus();
+        try {
 
-});
+            game = new window.Chess();
+
+            renderBoard();
+            updateStatus();
+
+        } catch (error) {
+
+            console.error("Chess error:", error);
+
+            board.innerHTML = "";
+            status.textContent =
+                "Game error: " + error.message;
+        }
+    }
+
+    restart.addEventListener("click", restartGame);
+
+    initializeGame();
+
+})();
