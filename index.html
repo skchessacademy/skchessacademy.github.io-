@@ -26,7 +26,6 @@
 
 <body>
 
-<!-- BACKGROUND PARTICLES -->
 <div class="particle-layer" id="particles" aria-hidden="true"></div>
 
 <!-- HEADER -->
@@ -53,7 +52,6 @@
 
 <!-- HERO -->
 <section id="home" class="hero">
-
     <div class="hero-glow"></div>
 
     <div class="hero-content">
@@ -119,9 +117,7 @@
 <section id="about">
 
     <p class="section-tag">OUR KINGDOM</p>
-
     <h2>ABOUT OUR ACADEMY</h2>
-
     <div class="gold-line"></div>
 
     <p>
@@ -167,9 +163,7 @@
 <section id="classes">
 
     <p class="section-tag">MASTER YOUR MOVES</p>
-
     <h2>OUR CHESS CLASSES</h2>
-
     <div class="gold-line"></div>
 
     <div class="class-container">
@@ -199,9 +193,7 @@
 <section id="training">
 
     <p class="section-tag">BUILD YOUR STRATEGY</p>
-
     <h2>OUR TRAINING</h2>
-
     <div class="gold-line"></div>
 
     <div class="training-list">
@@ -219,9 +211,7 @@
 <section id="registration">
 
     <p class="section-tag">YOUR JOURNEY BEGINS HERE</p>
-
     <h2>JOIN OUR ACADEMY</h2>
-
     <div class="gold-line"></div>
 
     <p>Take your first step towards mastering chess.</p>
@@ -256,15 +246,14 @@
         <button type="submit">SUBMIT REGISTRATION ♛</button>
 
     </form>
+
 </section>
 
 <!-- CHESS GAME -->
 <section id="mini-game" class="mini-game">
 
     <p class="section-tag">THE ROYAL CHALLENGE</p>
-
     <h2>PLAY CHESS</h2>
-
     <div class="gold-line"></div>
 
     <p>Challenge the Computer!</p>
@@ -298,9 +287,7 @@
 <section id="merchandise">
 
     <p class="section-tag">OFFICIAL ACADEMY COLLECTION</p>
-
     <h2>OUR ROYAL T-SHIRT</h2>
-
     <div class="gold-line"></div>
 
     <div class="tshirt-card">
@@ -311,19 +298,17 @@
         </div>
 
         <h3>SK CHESS ACADEMY</h3>
-
         <p>Wear the Royal Game. Think Like a King.</p>
 
     </div>
+
 </section>
 
 <!-- ACHIEVEMENTS -->
 <section id="achievements">
 
     <p class="section-tag">OUR PROUD MOMENTS</p>
-
     <h2>STUDENT ACHIEVEMENTS</h2>
-
     <div class="gold-line"></div>
 
     <p>
@@ -369,20 +354,19 @@
         </div>
 
     </div>
+
 </section>
 
 <!-- CONTACT -->
 <section id="contact">
 
     <p class="section-tag">CONNECT WITH US</p>
-
     <h2>CONTACT OUR ACADEMY</h2>
-
     <div class="gold-line"></div>
 
     <h3>♛ SK CHESS ACADEMY</h3>
 
-    <p>☎ 6369149537</p>
+    <p>☎ +91 63691 49537</p>
 
     <p>
         📍 6/153, Thiruvalluvar Street,
@@ -390,7 +374,7 @@
         Tamil Nadu, India
     </p>
 
-    <a href="tel:6369149537" class="btn">CALL NOW</a>
+    <a href="tel:+916369149537" class="btn">CALL NOW</a>
 
     <p>
         <a href="https://www.google.com/maps/search/?api=1&query=6%2F153+Thiruvalluvar+Street+Sembakkam+Chengalpattu+603108"
@@ -464,10 +448,14 @@
     function loadMainScript() {
         const main = document.createElement("script");
         main.src = "script.js";
+
         main.onerror = function() {
             const status = document.getElementById("game-status");
-            if (status) status.textContent = "Unable to load script.js.";
+            if (status) {
+                status.textContent = "Unable to load script.js.";
+            }
         };
+
         document.body.appendChild(main);
     }
 
