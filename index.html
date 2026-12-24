@@ -1,97 +1,189 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080808">
+
     <title>SK Chess Academy | The Royal Game</title>
-<meta name="description" content="Join SK Chess Academy in Sembakkam, Chennai. Learn chess from expert trainers, improve your skills and become a champion.">
-<meta name="keywords" content="SK Chess Academy, Chess Academy in Sembakkam, Chess Classes in Chennai, Chess Training">
-<meta name="author" content="SK Chess Academy">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <meta name="description" content="Join SK Chess Academy in Sembakkam, Chengalpattu. Learn chess, improve your strategic thinking and become a champion.">
+    <meta name="keywords" content="SK Chess Academy, Chess Academy Sembakkam, Chess Classes Chennai, Chess Training">
+    <meta name="author" content="SK Chess Academy">
+
+    <meta property="og:title" content="SK Chess Academy - Think Like a King">
+    <meta property="og:description" content="Learn, Practice and Become a Chess Champion.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div class="particle-layer" id="particles"></div>
+<!-- BACKGROUND PARTICLES -->
+<div class="particle-layer" id="particles" aria-hidden="true"></div>
 
+<!-- HEADER -->
 <header>
-    <a href="#home" class="logo">
+    <a href="#home" class="logo" aria-label="SK Chess Academy home">
         <div class="crown">♛</div>
         <h1>SK CHESS ACADEMY</h1>
         <p>THE ROYAL GAME</p>
     </a>
 
-    <nav>
+    <nav aria-label="Main navigation">
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#classes">Classes</a>
         <a href="#training">Training</a>
-        <a href="#registration">Register</a>
         <a href="#mini-game">Play Chess</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#registration">Register</a>
         <a href="#contact">Contact</a>
     </nav>
 </header>
 
 <main>
 
+<!-- HERO -->
 <section id="home" class="hero">
+
     <div class="hero-glow"></div>
 
     <div class="hero-content">
+
         <p class="gold-text">WELCOME TO THE WORLD OF CHESS</p>
 
         <div class="king-stage">
             <div class="king-ring ring-one"></div>
             <div class="king-ring ring-two"></div>
             <div class="king-platform"></div>
-            <div class="king-piece" aria-label="Golden chess king">♚</div>
+
+            <div class="king-piece" aria-label="Golden chess king">
+                <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="goldKing" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fff1b8"/>
+                            <stop offset="50%" stop-color="#d4af37"/>
+                            <stop offset="100%" stop-color="#8b6410"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path d="M50 5 V25 M35 15 H65"
+                        stroke="#ffe6a0"
+                        stroke-width="5"
+                        stroke-linecap="round"
+                        fill="none"/>
+
+                    <path d="M30 30 L70 30 L80 90 L20 90 Z"
+                        fill="url(#goldKing)"
+                        stroke="#ffe6a0"
+                        stroke-width="3"/>
+
+                    <path d="M15 95 H85 V108 H15 Z"
+                        fill="#d4af37"
+                        stroke="#ffe6a0"
+                        stroke-width="2"/>
+                </svg>
+            </div>
+
             <div class="king-shadow"></div>
         </div>
 
         <h2>SK CHESS ACADEMY</h2>
+
         <div class="gold-line"></div>
+
         <h3>THINK LIKE A KING</h3>
+
         <p>Every Move Matters. Every Game Builds Your Mind.</p>
 
         <a href="#registration" class="btn">JOIN THE KINGDOM</a>
 
-        <div class="chess-pieces">♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜</div>
+        <div class="chess-pieces" aria-hidden="true">
+            ♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜
+        </div>
+
     </div>
 
     <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
 </section>
 
+<!-- ABOUT -->
 <section id="about">
+
     <p class="section-tag">OUR KINGDOM</p>
+
     <h2>ABOUT OUR ACADEMY</h2>
+
     <div class="gold-line"></div>
 
-    <p>Welcome to SK Chess Academy, located in Sembakkam, Chengalpattu.</p>
-    <p>Our goal is to develop strategic thinking, concentration, patience and confidence through the royal game of chess.</p>
+    <p>
+        Welcome to SK Chess Academy, located in Sembakkam,
+        Chengalpattu.
+    </p>
+
+    <p>
+        Our goal is to develop strategic thinking, concentration,
+        patience and confidence through the royal game of chess.
+    </p>
+
     <p>We welcome beginners and experienced chess learners.</p>
 
     <div class="quote">
         "Chess is not just a game. It is a battle of minds."
     </div>
+
+    <div class="class-container">
+
+        <div class="class-card">
+            <div class="piece">♔</div>
+            <h3>THINK</h3>
+            <p>Develop logical thinking and decision-making.</p>
+        </div>
+
+        <div class="class-card">
+            <div class="piece">♕</div>
+            <h3>LEARN</h3>
+            <p>Understand chess strategies and techniques.</p>
+        </div>
+
+        <div class="class-card">
+            <div class="piece">♖</div>
+            <h3>ACHIEVE</h3>
+            <p>Build confidence and competitive skills.</p>
+        </div>
+
+    </div>
 </section>
 
+<!-- CLASSES -->
 <section id="classes">
+
     <p class="section-tag">MASTER YOUR MOVES</p>
+
     <h2>OUR CHESS CLASSES</h2>
+
     <div class="gold-line"></div>
 
     <div class="class-container">
+
         <div class="class-card">
             <div class="piece">♟</div>
             <h3>BEGINNER</h3>
-            <p>Learn chess rules, board setup, pieces and basic movements.</p>
+            <p>Learn chess rules, board setup, pieces, movements and basic strategies.</p>
         </div>
 
         <div class="class-card">
             <div class="piece">♞</div>
             <h3>INTERMEDIATE</h3>
-            <p>Improve tactical skills, opening strategies and planning.</p>
+            <p>Improve tactical skills, opening strategies, combinations and planning.</p>
         </div>
 
         <div class="class-card">
@@ -99,12 +191,17 @@
             <h3>ADVANCED</h3>
             <p>Develop advanced strategies, competitive skills and game analysis.</p>
         </div>
+
     </div>
 </section>
 
+<!-- TRAINING -->
 <section id="training">
+
     <p class="section-tag">BUILD YOUR STRATEGY</p>
+
     <h2>OUR TRAINING</h2>
+
     <div class="gold-line"></div>
 
     <div class="training-list">
@@ -115,42 +212,61 @@
         <p>♘ Game Analysis</p>
         <p>♙ Competition Preparation</p>
     </div>
+
 </section>
 
+<!-- REGISTRATION -->
 <section id="registration">
+
     <p class="section-tag">YOUR JOURNEY BEGINS HERE</p>
+
     <h2>JOIN OUR ACADEMY</h2>
+
     <div class="gold-line"></div>
+
     <p>Take your first step towards mastering chess.</p>
 
     <form id="studentForm">
+
         <label for="studentName">Student Name</label>
-        <input type="text" id="studentName" placeholder="Enter student name" required>
+        <input type="text" id="studentName" name="studentName"
+            placeholder="Enter student name" autocomplete="name" required>
 
         <label for="studentAge">Age</label>
-        <input type="number" id="studentAge" placeholder="Enter age" min="4" max="100" required>
+        <input type="number" id="studentAge" name="studentAge"
+            placeholder="Enter age" min="4" max="100" required>
 
         <label for="parentName">Parent / Guardian Name</label>
-        <input type="text" id="parentName" placeholder="Enter guardian name">
+        <input type="text" id="parentName" name="parentName"
+            placeholder="Enter guardian name" autocomplete="name">
 
         <label for="contactNumber">Contact Number</label>
-        <input type="tel" id="contactNumber" placeholder="Enter phone number" required>
+        <input type="tel" id="contactNumber" name="contactNumber"
+            placeholder="Enter phone number" inputmode="tel" required>
 
         <label for="chessLevel">Chess Level</label>
-        <select id="chessLevel" required>
+
+        <select id="chessLevel" name="chessLevel" required>
             <option value="">Select your level</option>
-            <option>Beginner</option>
-            <option>Intermediate</option>
-            <option>Advanced</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
         </select>
 
         <button type="submit">SUBMIT REGISTRATION ♛</button>
+
     </form>
 </section>
 
+<!-- CHESS GAME -->
 <section id="mini-game" class="mini-game">
+
     <p class="section-tag">THE ROYAL CHALLENGE</p>
+
     <h2>PLAY CHESS</h2>
+
+    <div class="gold-line"></div>
+
     <p>Challenge the Computer!</p>
 
     <div class="game-info">
@@ -158,80 +274,207 @@
         <span>COMPUTER: BLACK</span>
     </div>
 
-    <div id="chessboard"></div>
-    <p id="game-status">Your turn – White</p>
-    <button id="restart-game" type="button">RESTART GAME ♻</button>
+    <div class="game-panel">
+
+        <div id="game-status" role="status" aria-live="polite">
+            Loading chess game...
+        </div>
+
+        <div id="chessboard" aria-label="Chess board"></div>
+
+        <button id="restart-game" type="button">
+            RESTART GAME ♻
+        </button>
+
+        <p class="game-note">
+            Select a white piece and then select its destination square.
+        </p>
+
+    </div>
+
 </section>
 
+<!-- MERCHANDISE -->
 <section id="merchandise">
+
     <p class="section-tag">OFFICIAL ACADEMY COLLECTION</p>
+
     <h2>OUR ROYAL T-SHIRT</h2>
+
     <div class="gold-line"></div>
 
     <div class="tshirt-card">
+
         <div class="tshirt-image">
             <img src="images/academy-tshirt.png"
-                 alt="SK Chess Academy T-Shirt">
+                alt="SK Chess Academy T-shirt" loading="lazy">
         </div>
 
         <h3>SK CHESS ACADEMY</h3>
+
         <p>Wear the Royal Game. Think Like a King.</p>
+
     </div>
 </section>
+
+<!-- ACHIEVEMENTS -->
 <section id="achievements">
+
     <p class="section-tag">OUR PROUD MOMENTS</p>
+
     <h2>STUDENT ACHIEVEMENTS</h2>
+
     <div class="gold-line"></div>
 
-    <p>Celebrating the dedication, hard work and victories of our young chess champions.</p>
+    <p>
+        Celebrating the dedication, hard work and victories
+        of our young chess champions.
+    </p>
 
     <div class="achievement-gallery">
+
         <div class="achievement-card">
-            <img src="images/achievement-1.png" alt="Student Achievement 1">
-            <h3>Victory & Excellence</h3>
+            <img src="images/achievement-1.png"
+                alt="Student achievement photograph 1" loading="lazy">
+            <h3>Victory &amp; Excellence</h3>
             <p>Our students making us proud.</p>
         </div>
 
         <div class="achievement-card">
-            <img src="images/achievement-2.png" alt="Student Achievement 2">
+            <img src="images/achievement-2.png"
+                alt="Student achievement photograph 2" loading="lazy">
             <h3>Champions in Action</h3>
             <p>Hard work creates champions.</p>
         </div>
+
+        <div class="achievement-card">
+            <img src="images/achievement-3.png"
+                alt="Student achievement photograph 3" loading="lazy">
+            <h3>Young Achievers</h3>
+            <p>Celebrating our chess talents.</p>
+        </div>
+
+        <div class="achievement-card">
+            <img src="images/achievement-4.png"
+                alt="Student achievement photograph 4" loading="lazy">
+            <h3>Winning Moments</h3>
+            <p>Every achievement matters.</p>
+        </div>
+
+        <div class="achievement-card">
+            <img src="images/achievement-5.png"
+                alt="Student achievement photograph 5" loading="lazy">
+            <h3>Future Champions</h3>
+            <p>Learning today, winning tomorrow.</p>
+        </div>
+
     </div>
 </section>
+
+<!-- CONTACT -->
 <section id="contact">
+
     <p class="section-tag">CONNECT WITH US</p>
+
     <h2>CONTACT OUR ACADEMY</h2>
+
     <div class="gold-line"></div>
 
     <h3>♛ SK CHESS ACADEMY</h3>
+
     <p>☎ 6369149537</p>
+
     <p>
-        📍 6/153, Thiruvalluvar Street,<br>
-        Sembakkam, Chengalpattu - 603108
+        📍 6/153, Thiruvalluvar Street,
+        Sembakkam, Chengalpattu - 603108,
+        Tamil Nadu, India
     </p>
 
     <a href="tel:6369149537" class="btn">CALL NOW</a>
 
     <p>
-        <a href="https://www.google.com/maps/search/?api=1&query=6%2F153+Thiruvalluvar+Street+Sembakkam+Chengalpattu+603108" target="_blank" rel="noopener">
+        <a href="https://www.google.com/maps/search/?api=1&query=6%2F153+Thiruvalluvar+Street+Sembakkam+Chengalpattu+603108"
+            target="_blank" rel="noopener noreferrer">
             VIEW LOCATION ON MAP
         </a>
     </p>
+
 </section>
 
 </main>
 
+<!-- FOOTER -->
 <footer>
+
     <div class="footer-piece">♛</div>
+
     <h3>SK CHESS ACADEMY</h3>
+
     <p>THINK • PLAN • CONQUER</p>
+
     <p>© 2026 SK Chess Academy. All Rights Reserved.</p>
+
     <p class="footer-tag">THE ROYAL GAME</p>
+
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-<script src="script.js"></script>
+<!-- CHESS LIBRARY WITH FALLBACK -->
+<script>
+(function loadChessLibrary() {
+
+    const sources = [
+        "https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js",
+        "https://cdn.jsdelivr.net/npm/chess.js@0.10.3/chess.min.js"
+    ];
+
+    let index = 0;
+
+    function loadNext() {
+
+        if (typeof window.Chess === "function") {
+            loadMainScript();
+            return;
+        }
+
+        if (index >= sources.length) {
+            const status = document.getElementById("game-status");
+            if (status) {
+                status.textContent =
+                    "Chess library unavailable. Please check internet.";
+            }
+            return;
+        }
+
+        const script = document.createElement("script");
+        script.src = sources[index++];
+
+        script.onload = function() {
+            if (typeof window.Chess === "function") {
+                loadMainScript();
+            } else {
+                loadNext();
+            }
+        };
+
+        script.onerror = loadNext;
+
+        document.head.appendChild(script);
+    }
+
+    function loadMainScript() {
+        const main = document.createElement("script");
+        main.src = "script.js";
+        main.onerror = function() {
+            const status = document.getElementById("game-status");
+            if (status) status.textContent = "Unable to load script.js.";
+        };
+        document.body.appendChild(main);
+    }
+
+    loadNext();
+
+})();
+</script>
 
 </body>
 </html>
