@@ -56,7 +56,7 @@ if (studentForm) {
             "Chess Level: " + level;
 
         window.open(
-            "https://wa.me/919344198655?text=" +
+            "https://wa.me/916369149537?text=" +
             encodeURIComponent(message),
             "_blank"
         );
@@ -258,7 +258,6 @@ if (studentForm) {
 
         const piece = game.get(squareName);
 
-        /* SELECT WHITE PIECE */
         if (selected === null) {
 
             if (piece && piece.color === "w") {
@@ -275,7 +274,6 @@ if (studentForm) {
             return;
         }
 
-        /* SELECT ANOTHER WHITE PIECE */
         if (piece && piece.color === "w") {
 
             selected = squareName;
@@ -289,7 +287,6 @@ if (studentForm) {
             return;
         }
 
-        /* CHECK LEGAL DESTINATION */
         const validMove = legalMoves.find(
             move => move.to === squareName
         );
@@ -301,7 +298,6 @@ if (studentForm) {
             return;
         }
 
-        /* MAKE PLAYER MOVE */
         const result = game.move({
             from: selected,
             to: squareName,
@@ -321,7 +317,6 @@ if (studentForm) {
         renderBoard();
         updateStatus();
 
-        /* COMPUTER TURN */
         if (!game.game_over()) {
 
             thinking = true;
